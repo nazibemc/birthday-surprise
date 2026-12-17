@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff9ec7">
+<title>A Birthday Surprise For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#ff4f9a;
+  --dark:#b80060;
+  --light:#ffe0ef;
+  --text:#42142b;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  min-height:100vh;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  color:var(--text);
+  background:linear-gradient(135deg,#ffd6e8,#ff9ec7,#ffc1dc);
+}
+
+button,input {font:inherit}
+
+button {
+  border:0;
+  border-radius:50px;
+  padding:12px 25px;
+  background:var(--pink);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 7px 18px #d6006f40;
+  transition:.25s;
+}
+
+button:hover {transform:scale(1.06)}
+button:active {transform:scale(.96)}
+button:disabled {opacity:.5}
+
+#progress {
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:5px;
+  background:#ffffff60;
+  z-index:20;
+}
+#progressBar {
+  height:100%;
+  width:0;
+  background:#d6006f;
+  transition:.5s;
+}
+
+#music {
+  position:fixed;
+  top:17px;
+  right:16px;
+  z-index:30;
+  background:#ffffffb8;
+  color:#d6006f;
+  padding:10px 15px;
+  box-shadow:none;
+}
+
+#hearts {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+
+.float-heart {
+  position:absolute;
+  bottom:-40px;
+  animation:rise linear forwards;
+  opacity:.7;
+}
+
+@keyframes rise {
+  to {transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+main {
+  position:relative;
+  z-index:2;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+}
+
+.card {
+  display:none;
+  width:min(450px,100%);
+  max-height:85vh;
+  overflow-y:auto;
+  padding:35px 25px;
+  border-radius:30px;
+  text-align:center;
+  background:#fff0f7df;
+  backdrop-filter:blur(15px);
+  box-shadow:0 20px 60px #9b155044;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+  animation:appear .6s ease;
+}
+
+.card.active {display:flex}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(20px) scale(.95)}
+  to {opacity:1;transform:none}
+}
+
+h1 {
+  font-family:'Pacifico',cursive;
+  font-size:clamp(30px,8vw,42px);
+  font-weight:400;
+  color:#d6006f;
+  margin:0;
+  line-height:1.3;
+}
+
+p {line-height:1.7;margin:0}
+
+.small {font-size:13px;opacity:.7}
+
+.emoji {font-size:75px}
+
+#arena {
+  width:100%;
+  height:180px;
+  position:relative;
+}
+
+#heartBtn {
+  position:absolute;
+  padding:0;
+  background:none;
+  box-shadow:none;
+  font-size:42px;
+}
+
+.gift {
+  font-size:85px;
+  background:none;
+  box-shadow:none;
+  padding:10px;
+  animation:bounce 1s infinite;
+}
+
+@keyframes bounce {
+  50% {transform:translateY(-12px)}
+}
+
+#no {
+  background:white;
+  color:#d6006f;
+  position:relative;
+}
+
+.choice {
+  display:flex;
+  gap:22px;
+  justify-content:center;
+  width:100%;
+  min-height:90px;
+  align-items:center;
+}
+
+input {
+  width:100%;
+  border:2px solid #ff9ec7;
+  background:white;
+  padding:14px;
+  border-radius:25px;
+  outline:none;
+  text-align:center;
+  color:#42142b;
+}
+
+.cake {
+  position:relative;
+  width:170px;
+  height:130px;
+  margin-top:15px;
+}
+
+.cake-base {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:65px;
+  background:linear-gradient(#ff8bbb,#d6006f);
+  border-radius:15px;
+}
+
+.cake-top {
+  position:absolute;
+  bottom:55px;
+  width:100%;
+  height:18px;
+  background:#fff;
+  border-radius:50%;
+}
+
+.candle {
+  position:absolute;
+  bottom:65px;
+  left:80px;
+  height:42px;
+  width:10px;
+  background:repeating-linear-gradient(45deg,white 0 5px,#ff4f9a 5px 10px);
+}
+
+#flame {
+  position:absolute;
+  bottom:105px;
+  left:73px;
+  font-size:25px;
+  cursor:pointer;
+  animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker {
+  to {transform:scale(1.2) rotate(5deg)}
+}
+
+#flame.out {
+  opacity:0;
+  transform:translateY(-25px);
+}
+
+#wishText,#reason {
+  font-weight:600;
+  color:#d6006f;
+}
+
+#letter {
+  text-align:left;
+  line-height:1.9;
+  font-size:14px;
+  white-space:pre-line;
+}
+
+#confetti {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:15;
+}
+
+#night {
+  position:fixed;
+  inset:0;
+  z-index:25;
+  display:none;
+  overflow:hidden;
+  color:white;
+  background:linear-gradient(#050311,#1a103b 70%,#3c1945);
+}
+
+#night.active {
+  display:block;
+  animation:appear 1s;
+}
+
+.star {
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  to {opacity:.2;transform:scale(.5)}
+}
+
+.moon {
+  position:absolute;
+  top:10%;
+  right:12%;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:#fff1c7;
+  box-shadow:0 0 40px #fff1c7;
+}
+
+#proposal {
+  position:absolute;
+  top:29%;
+  width:100%;
+  text-align:center;
+  padding:20px;
+  z-index:5;
+}
+
+#proposal h1 {
+  color:#ffb5d5;
+  font-size:clamp(28px,8vw,43px);
+  text-shadow:0 0 20px #ff4f9a;
+}
+
+#proposal p {
+  color:#ffe5f0;
+  margin:15px 0;
+}
+
+#proposalHeart {
+  position:absolute;
+  top:-100px;
+  left:50%;
+  font-size:55px;
+  transform:translateX(-50%);
+  animation:fall 3s 1s forwards,swing 2s 4s infinite alternate;
+  z-index:4;
+}
+
+@keyframes fall {
+  to {top:12%}
+}
+
+@keyframes swing {
+  to {transform:translateX(-50%) rotate(15deg)}
+}
+
+#scene {
+  position:absolute;
+  bottom:0;
+  left:50%;
+  width:min(100%,500px);
+  transform:translateX(-50%);
+}
+
+#close {
+  position:absolute;
+  top:18px;
+  left:15px;
+  z-index:10;
+  background:#ffffff30;
+}
+
+@media(max-width:400px) {
+  .card {padding:27px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"><div id="progressBar"></div></div>
+<div id="hearts"></div>
+<canvas id="confetti"></canvas>
+
+<button id="music">🔇 Music</button>
+
+<main>
+
+<!-- STEP 1 -->
+<section class="card active" id="s1">
+  <div class="emoji">💝</div>
+  <h1 id="welcome"></h1>
+  <p id="intro"></p>
+  <p class="small">A little surprise made with love...</p>
+  <button onclick="startStory()">Open Your Surprise 💗</button>
+</section>
+
+<!-- STEP 2 -->
+<section class="card" id="s2">
+  <h1>Catch My Heart!</h1>
+  <p>Catch my floating heart 5 times to unlock your surprise.</p>
+  <p><b id="count">0</b> / 5 Hearts caught 💖</p>
+  <div id="arena">
+    <button id="heartBtn" onclick="catchHeart()">💗</button>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section class="card" id="s3">
+  <h1>A Gift For You 🎁</h1>
+  <p>Something special is waiting inside...</p>
+  <button class="gift" onclick="openGift()" id="gift">🎁</button>
+  <p id="giftText"></p>
+</section>
+
+<!-- STEP 4 -->
+<section class="card" id="s4">
+  <div class="emoji">🥺</div>
+  <h1>One Question!</h1>
+  <p id="question">Be honest... Do you love me?</p>
+  <div class="choice">
+    <button onclick="sayYes()">Yes 💖</button>
+    <button id="no" onclick="runAway()">No 😜</button>
+  </div>
+</section>
+
+<!-- STEP 5 -->
+<section class="card" id="s5">
+  <h1>Make A Wish ✨</h1>
+  <div class="cake">
+    <div class="cake-base"></div>
+    <div class="cake-top"></div>
+    <div class="candle"></div>
+    <div id="flame" onclick="blowCandle()">🔥</div>
+  </div>
+  <p>Close your eyes and make a beautiful wish.</p>
+  <input id="wishInput" maxlength="100" placeholder="Write your secret wish...">
+  <button onclick="blowCandle()">Blow The Candle 🕯️</button>
+</section>
+
+<!-- STEP 6 -->
+<section class="card" id="s6">
+  <div class="emoji">🎂</div>
+  <h1>Happy Birthday My Love!</h1>
+  <p id="letter"></p>
+  <p id="wishText"></p>
+  <button onclick="showReason()">Why I Love You 💕</button>
+  <p id="reason"></p>
+  <button onclick="showNight()">One Last Surprise 🌙</button>
+  <button onclick="replay()" style="background:white;color:#d6006f">Replay Magic ✨</button>
+</section>
+
+</main>
+
+<!-- FINAL PROPOSAL -->
+<div id="night">
+  <button id="close" onclick="closeNight()">✕ Close</button>
+  <div class="moon"></div>
+  <div id="stars"></div>
+  <div id="proposalHeart">❤️</div>
+
+  <div id="proposal">
+    <h1>Will You Be Mine Forever? 💍</h1>
+    <p>Among billions of stars, my heart chooses you.</p>
+    <button onclick="finalYes()">Yes, Forever! 💖</button>
+  </div>
+
+  <svg id="scene" viewBox="0 0 400 300">
+    <ellipse cx="200" cy="290" rx="230" ry="20" fill="#120b25"/>
+    <path d="M190 290 L195 180 L183 125 L217 125 L205 180 L210 290" fill="#49301f"/>
+    <g fill="#e88bb9">
+      <circle cx="200" cy="90" r="65"/>
+      <circle cx="145" cy="115" r="42"/>
+      <circle cx="255" cy="115" r="42"/>
+      <circle cx="170" cy="55" r="35"/>
+      <circle cx="230" cy="55" r="35"/>
+    </g>
+    <g fill="#ffc6df">
+      <circle cx="175" cy="85" r="7"/>
+      <circle cx="225" cy="100" r="7"/>
+      <circle cx="150" cy="115" r="6"/>
+    </g>
+    <!-- Bench -->
+    <g fill="#765036">
+      <rect x="125" y="245" width="150" height="9" rx="3"/>
+      <rect x="130" y="220" width="140" height="7" rx="3"/>
+      <rect x="140" y="227" width="5" height="22"/>
+      <rect x="255" y="227" width="5" height="22"/>
+    </g>
+    <!-- Girl -->
+    <g>
+      <circle cx="170" cy="210" r="9" fill="#f2c9a5"/>
+      <path d="M161 208 Q170 195 179 208" fill="#21152b"/>
+      <path d="M162 220 L180 220 L185 260 L157 260Z" fill="#ff9ec7"/>
+      <rect x="160" y="258" width="8" height="28" fill="#f2c9a5"/>
+    </g>
+    <!-- Boy kneeling -->
+    <g>
+      <circle cx="225" cy="213" r="9" fill="#f2c9a5"/>
+      <path d="M216 209 Q225 195 234 209" fill="#21152b"/>
+      <path d="M217 224 L235 224 L243 250 L215 250Z" fill="#314276"/>
+      <path d="M220 248 L202 275 L225 278 L238 254" fill="#314276"/>
+      <path d="M219 231 L202 237" stroke="#314276" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="200" cy="235" r="4" fill="#f2c9a5"/>
+      <circle cx="197" cy="230" r="5" fill="none" stroke="#ffd36a" stroke-width="2"/>
+    </g>
+  </svg>
+</div>
+
+<script>
+// ======================================
+// PERSONALIZE YOUR BIRTHDAY WEBSITE HERE
+// ======================================
+
+const CONFIG = {
+  name: "Beautiful",
+  intro: "Today is not just another day. It is the day my favorite person came into this world.",
+  gift: "Inside this gift is my love, my prayers, and my forever smile for you. 💝",
+
+  letter: `On your special day, I just want to tell you how special you are to me.
+
+Your smile makes my world brighter. Your presence makes my heart peaceful, and every moment with you becomes a beautiful memory.
+
+May your life be filled with happiness, good health, success and endless love.
+
+I hope every dream in your heart comes true.
+
+Happy Birthday, my favorite person. ❤️`,
+
+  reasons: [
+    "Your smile makes even my worst days beautiful. 😊",
+    "You make ordinary moments feel special. ✨",
+    "Your heart is one of the most beautiful things I know. 💗",
+    "You make me feel at home. 🏡",
+    "You are my favorite person, always. 💖"
+  ]
+};
+
+// ======================================
+// BASIC FUNCTIONS
+// ======================================
+
+const $ = id => document.getElementById(id);
+
+let current = 1;
+let caught = 0;
+let opened = false;
+let reasonIndex = 0;
+let musicOn = false;
+let audio;
+let musicTimer;
+let confettiPieces = [];
+
+$('welcome').textContent = "Hey " + CONFIG.name;
+$('intro').textContent = CONFIG.intro;
+
+function showStep(n) {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  $('s'+n).classList.add('active');
+  current = n;
+  $('progressBar').style.width = ((n-1)/5*100) + '%';
+}
+
+function startStory() {
+  playMusic();
+  showStep(2);
+  moveHeart();
+}
+
+// ======================================
+// FLOATING HEARTS
+// ======================================
+
+setInterval(() => {
+  const h = document.createElement('div');
+  h.className = 'float-heart';
+  h.textContent = ['💗','💖','💕','🌸','✨'][Math.floor(Math.random()*5)];
+  h.style.left = Math.random()*100+'vw';
+  h.style.fontSize = (15+Math.random()*20)+'px';
+  h.style.animationDuration = (5+Math.random()*6)+'s';
+  $('hearts').appendChild(h);
+  setTimeout(()=>h.remove(),12000);
+},600);
+
+// ======================================
+// HEART GAME
+// ======================================
+
+function moveHeart() {
+  const arena = $('arena');
+  const heart = $('heartBtn');
+
+  heart.style.left = Math.random()*(arena.clientWidth-50)+'px';
+  heart.style.top = Math.random()*(arena.clientHeight-55)+'px';
+}
+
+function catchHeart() {
+  caught++;
+  $('count').textContent = caught;
+  confetti(15);
+
+  if(caught >= 5) {
+    $('heartBtn').disabled = true;
+    setTimeout(()=> {
+      showStep(3);
+      $('heartBtn').disabled = false;
+    },700);
+  } else {
+    moveHeart();
+  }
+}
+
+// ======================================
+// GIFT BOX
+// ======================================
+
+function openGift() {
+  if(opened) return;
+  opened = true;
+
+  $('gift').textContent = '💝';
+  $('giftText').textContent = CONFIG.gift;
+  confetti(100);
+
+  setTimeout(()=>showStep(4),3000);
+}
+
+// ======================================
+// LOVE QUESTION
+// ======================================
+
+let noCount = 0;
+
+function runAway() {
+  noCount++;
+  const no = $('no');
+
+  no.style.transform = `translate(${Math.random()*150-75}px,${Math.random()*100-50}px) scale(${Math.max(.4,1-noCount*.1)})`;
+
+  const messages = [
+    "Are you sure? 🥺",
+    "Think again! 😏",
+    "You can't catch me 😂",
+    "Just press YES! 💖",
+    "I know you love me! ❤️"
+  ];
+
+  $('question').textContent = messages[Math.min(noCount-1,4)];
+}
+
+function sayYes() {
+  $('question').textContent = "I knew it! I love you too! 💖";
+  confetti(180);
+  setTimeout(()=>showStep(5),1600);
+}
+
+// ======================================
+// BIRTHDAY CANDLE
+// ======================================
+
+let candleBlown = false;
+
+function blowCandle() {
+  if(candleBlown) return;
+  candleBlown = true;
+
+  $('flame').classList.add('out');
+
+  const wish = $('wishInput').value.trim();
+
+  setTimeout(()=>{
+    showStep(6);
+    typeLetter();
+
+    if(wish) {
+      $('wishText').textContent = 'Your secret wish: "'+wish+'" ✨';
+    }
+
+    confetti(250);
+    setTimeout(()=>confetti(120),1000);
+  },900);
+}
+
+// ======================================
+// TYPING BIRTHDAY LETTER
+// ======================================
+
+let typingTimer;
+
+function typeLetter() {
+  clearInterval(typingTimer);
+  $('letter').textContent = '';
+
+  let i = 0;
+
+  typingTimer = setInterval(()=>{
+    if(i < CONFIG.letter.length) {
+      $('letter').textContent += CONFIG.letter[i];
+      i++;
+    } else {
+      clearInterval(typingTimer);
+    }
+  },22);
+}
+
+// ======================================
+// REASONS WHY I LOVE YOU
+// ======================================
+
+function showReason() {
+  $('reason').textContent =
+    CONFIG.reasons[reasonIndex % CONFIG.reasons.length];
+
+  reasonIndex++;
+  confetti(35);
+}
+
+// ======================================
+// CONFETTI
+// ======================================
+
+const canvas = $('confetti');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+function confetti(amount=100) {
+  for(let i=0;i<amount;i++) {
+    confettiPieces.push({
+      x:canvas.width/2,
+      y:canvas.height/3,
+      vx:(Math.random()-.5)*13,
+      vy:-Math.random()*13-2,
+      size:4+Math.random()*7,
+      life:150+Math.random()*70,
+      color:['#ff4f9a','#ffd84d','#ffffff','#b388ff','#ff9ec7'][Math.floor(Math.random()*5)]
+    });
+  }
+
+  if(!window.confettiRunning) {
+    window.confettiRunning = true;
+    animateConfetti();
+  }
+}
+
+function animateConfetti() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  confettiPieces.forEach(p=>{
+    p.vy += .2;
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life--;
+
+    ctx.fillStyle=p.color;
+    ctx.fillRect(p.x,p.y,p.size,p.size);
+  });
+
+  confettiPieces=confettiPieces.filter(p=>p.life>0 && p.y<canvas.height+20);
+
+  if(confettiPieces.length) {
+    requestAnimationFrame(animateConfetti);
+  } else {
+    window.confettiRunning=false;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+}
+
+// ======================================
+// BACKGROUND MUSIC
+// ======================================
+
+function playMusic() {
+  if(musicOn) return;
+
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+    musicOn=true;
+    $('music').textContent='🔊 Music';
+
+    const notes = [
+      392,392,440,392,523,494,
+      392,392,440,392,587,523,
+      392,392,784,659,523,494,440
+    ];
+
+    let index=0;
+
+    clearInterval(musicTimer);
+
+    musicTimer=setInterval(()=>{
+      if(!musicOn) return;
+
+      const osc=audio.createOscillator();
+      const gain=audio.createGain();
+
+      osc.type='triangle';
+      osc.frequency.value=notes[index%notes.length];
+
+      gain.gain.setValueAtTime(.0001,audio.currentTime);
+      gain.gain.linearRampToValueAtTime(.08,audio.currentTime+.02);
+      gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.5);
+
+      osc.connect(gain);
+      gain.connect(audio.destination);
+
+      osc.start();
+      osc.stop(audio.currentTime+.55);
+
+      index++;
+    },550);
+
+  } catch(e) {
+    $('music').textContent='🔇 Music';
+  }
+}
+
+function stopMusic() {
+  musicOn=false;
+  clearInterval(musicTimer);
+  $('music').textContent='🔇 Music';
+}
+
+$('music').onclick=()=>{
+  if(musicOn) stopMusic();
+  else playMusic();
+};
+
+// ======================================
+// FINAL NIGHT PROPOSAL
+// ======================================
+
+function showNight() {
+  $('night').classList.add('active');
+  createStars();
+  confetti(100);
+}
+
+function closeNight() {
+  $('night').classList.remove('active');
+}
+
+function createStars() {
+  if($('stars').children.length) return;
+
+  for(let i=0;i<90;i++) {
+    const star=document.createElement('div');
+    star.className='star';
+    star.style.left=Math.random()*100+'%';
+    star.style.top=Math.random()*75+'%';
+    star.style.animationDelay=Math.random()*3+'s';
+    $('stars').appendChild(star);
+  }
+}
+
+function finalYes() {
+  $('proposal').innerHTML=`
+    <h1>She Said YES! 🎉💞</h1>
+    <p>Happy Birthday, my love.</p>
+    <p>May our story always be this beautiful. ❤️</p>
+    <div style="font-size:55px">💍💕</div>
+  `;
+
+  confetti(350);
+}
+
+// ======================================
+// REPLAY EVERYTHING
+// ======================================
+
+function replay() {
+  caught=0;
+  opened=false;
+  noCount=0;
+  reasonIndex=0;
+  candleBlown=false;
+
+  $('count').textContent='0';
+  $('gift').textContent='🎁';
+  $('giftText').textContent='';
+  $('no').style.transform='';
+  $('question').textContent='Be honest... Do you love me?';
+  $('flame').classList.remove('out');
+  $('wishInput').value='';
+  $('wishText').textContent='';
+  $('reason').textContent='';
+  $('letter').textContent='';
+  $('progressBar').style.width='0%';
+  $('heartBtn').style.fontSize='';
+  $('heartBtn').disabled=false;
+
+  $('night').classList.remove('active');
+
+  $('proposal').innerHTML=`
+    <h1>Will You Be Mine Forever? 💍</h1>
+    <p>Among billions of stars, my heart chooses you.</p>
+    <button onclick="finalYes()">Yes, Forever! 💖</button>
+  `;
+
+  showStep(1);
+  stopMusic();
+}
+
+</script>
+
+</body>
+</html>
